@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Öğrenme Platformu</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1d2433;--mu:#667085;--pr:#04aa6d;--bd:#e2e5ee;--cd:#1e2430;--ct:#e6edf3}
+@media(prefers-color-scheme:dark){:root{--bg:#12151c;--card:#1b2029;--tx:#e8ecf3;--mu:#9aa4b5;--bd:#2c3340;--cd:#0d1117}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--tx);padding:env(safe-area-inset-top) 0 calc(64px + env(safe-area-inset-bottom))}
+header{background:var(--pr);color:#fff;padding:14px 16px;font-weight:700;font-size:18px}
+main{padding:12px;max-width:760px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+h2,h3{margin:0 0 8px}.mu{color:var(--mu);font-size:14px}
+button,.chip{font:inherit;border:0;border-radius:8px;padding:9px 14px;background:var(--pr);color:#fff;cursor:pointer;margin:4px 4px 4px 0}
+button.alt{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
+button.sel{background:#2563eb;color:#fff}
+textarea,input,select{width:100%;font:inherit;padding:9px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+textarea{font-family:ui-monospace,monospace;font-size:14px;background:var(--cd);color:var(--ct);min-height:120px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>label{flex:1 1 130px;font-size:14px}
+iframe{width:100%;height:200px;border:1px solid var(--bd);border-radius:8px;background:#fff}
+pre{background:var(--cd);color:var(--ct);padding:10px;border-radius:8px;overflow:auto;font-size:13px;margin:6px 0}
+.tw{overflow:auto}table{border-collapse:collapse;font-size:14px;margin:6px 0}th,td{border:1px solid var(--bd);padding:5px 8px;white-space:nowrap}th{background:var(--pr);color:#fff}
+.err{color:#d92d20}.ok{color:var(--pr)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border-radius:0;background:none;color:var(--mu);margin:0;padding:14px 4px}nav button.on{color:var(--pr);font-weight:700}
+.opt{display:block;width:100%;text-align:left}.good{background:#12b76a!important;color:#fff!important}.bad{background:#f04438!important;color:#fff!important}
+
+:root{--nv:#282a35;--sb:#f1f1f1}
+@media(prefers-color-scheme:dark){:root{--sb:#1b2029}}
+body{padding-bottom:24px}
+header{background:var(--nv);padding:10px 16px}
+header b{color:var(--pr)}
+nav{position:sticky;top:0;bottom:auto;z-index:5;background:var(--nv);border:0;overflow-x:auto;white-space:nowrap;padding:0}
+nav button{flex:0 0 auto;color:#d1d5db;padding:12px 16px;font-weight:600;border-radius:0}
+nav button.on{background:var(--pr);color:#fff}
+.wrap{display:flex;gap:12px;align-items:flex-start}
+aside{flex:0 0 220px;background:var(--sb);border-radius:8px;padding:8px 0;position:sticky;top:56px;max-height:calc(100vh - 70px);overflow:auto}
+aside h4{margin:4px 14px 8px}
+aside a{display:block;padding:8px 14px;cursor:pointer;font-size:15px}
+aside a.on{background:var(--pr);color:#fff}
+.cnt{flex:1;min-width:0}
+.ex{background:var(--sb);border-left:4px solid var(--pr);border-radius:8px;padding:12px;margin:12px 0}
+.ex h3{margin:0 0 8px}
+.mb{display:none}
+@media(max-width:760px){.wrap{display:block}aside{display:none;position:static;max-height:none;margin-bottom:10px}aside.open{display:block}.mb{display:inline-block}}
+</style></head><body>
+<header>🎓 <b>Öğrenme</b> Platformu</header>
+<nav id="tabs"></nav>
+<main id="m"></main>
+
+<script src="sql-wasm.js"></script>
+<script src="icerik.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T={
+html:{n:'HTML',run:'html',L:[
+['Giriş','HTML, web sayfalarının iskeletini oluşturan işaretleme dilidir. Etiketler < > işaretleri arasında yazılır.','<h1>Merhaba Dünya</h1>\n<p>İlk HTML sayfam.</p>'],
+['Bağlantı ve resim','<a> etiketi bağlantı, <img> etiketi resim ekler. href ve src özellikleri adresi belirtir.','<a href="https://www.w3schools.com">Bağlantı</a>\n<ul><li>Elma</li><li>Armut</li></ul>'],
+['Form','<input> ile kullanıcıdan veri alınır, <button> ile işlem tetiklenir.','<input placeholder="Adınız">\n<button>Gönder</button>']]},
+css:{n:'CSS',run:'html',L:[
+['Renk ve yazı','CSS, HTML öğelerinin görünümünü belirler. Seçici { özellik: değer; } biçiminde yazılır.','<style>\nh1{color:crimson;font-size:32px}\n</style>\n<h1>Renkli başlık</h1>'],
+['Kutu modeli','margin dış boşluk, padding iç boşluk, border kenarlıktır.','<style>\n.kutu{border:3px solid teal;padding:16px;margin:10px;border-radius:12px}\n</style>\n<div class="kutu">Kutu</div>'],
+['Flexbox','display:flex ile öğeler yan yana dizilir.','<style>\n.f{display:flex;gap:8px}.f div{background:#04aa6d;color:#fff;padding:12px}\n</style>\n<div class="f"><div>1</div><div>2</div><div>3</div></div>']]},
+js:{n:'JavaScript',run:'js',L:[
+['Değişkenler','let ile değişken, const ile sabit tanımlanır. console.log çıktı yazar.','let ad = "Ayşe";\nconst yas = 20;\nconsole.log(ad + " " + yas);'],
+['Döngü ve dizi','for döngüsü tekrar için, dizi çok değer saklamak içindir.','const sayilar=[1,2,3,4];\nlet t=0;\nfor(const s of sayilar){t+=s}\nconsole.log("Toplam:",t);'],
+['Fonksiyon','Fonksiyonlar tekrar kullanılabilir kod bloklarıdır.','function kare(x){return x*x}\nconsole.log(kare(7));']]},
+sql:{n:'SQL',run:'sql',L:[
+['SELECT','SELECT tablodan veri okur. Aşağıda "ogrenciler" örnek tablosu hazırdır (id, ad, sehir, yas, notu).','SELECT * FROM ogrenciler;'],
+['WHERE ve ORDER BY','WHERE koşul koyar, ORDER BY sıralar.','SELECT ad, notu FROM ogrenciler\nWHERE notu > 60\nORDER BY notu DESC;'],
+['Toplama fonksiyonları','COUNT, AVG, MAX gibi fonksiyonlar ve GROUP BY gruplama yapar.','SELECT sehir, COUNT(*) AS adet, AVG(notu) AS ort\nFROM ogrenciler GROUP BY sehir;'],
+['INSERT / UPDATE / DELETE','Veri ekler, değiştirir, siler. Sonra SELECT ile kontrol edin.','INSERT INTO ogrenciler(ad,sehir,yas,notu)\nVALUES("Deniz","Ankara",21,88);\nSELECT * FROM ogrenciler;']]},
+java:{n:'Java',run:'none',L:[
+['Merhaba Dünya','Java derlenen bir dildir; program main metodundan başlar. (Java bu uygulamada çalıştırılamaz, beklenen çıktı gösterilir.)','public class Main {\n  public static void main(String[] a) {\n    System.out.println("Merhaba Dünya");\n  }\n}','Merhaba Dünya'],
+['Değişkenler','int tam sayı, double ondalık, String metin tutar.','int yas = 20;\ndouble boy = 1.75;\nString ad = "Ali";\nSystem.out.println(ad + " " + yas);','Ali 20'],
+['Döngü','for döngüsü belirli sayıda tekrar eder.','for (int i = 1; i <= 3; i++) {\n  System.out.println(i);\n}','1\n2\n3']]}};
+const Q={
+html:[['Bağlantı etiketi hangisi?',['<a>','<p>','<img>'],0],['En büyük başlık?',['<h6>','<h1>','<head>'],1],['Resim etiketi?',['<pic>','<src>','<img>'],2]],
+css:[['Yazı rengi özelliği?',['color','font','bg'],0],['Id seçici işareti?',['.','#','*'],1],['Dış boşluk?',['padding','margin','border'],1]],
+js:[['Değişken tanımlama?',['let','int','dim'],0],['Konsola yazdırma?',['print()','console.log()','echo'],1],['=== neyi karşılaştırır?',['Yalnız değer','Değer ve tür','Atama'],1]],
+sql:[['Veri okuma komutu?',['GET','SELECT','OPEN'],1],['Koşul anahtar kelimesi?',['WHERE','IF','WHEN'],0],['Satır sayısı fonksiyonu?',['SUM','COUNT','TOTAL'],1]],
+java:[['Program girişi?',['main','start','run'],0],['Ekrana yazdırma?',['System.out.println','print.out','echo'],0],['Tam sayı türü?',['int','String','text'],0]]};
+for(const k in EK.L)T[k].L.push(...EK.L[k]);for(const k in EK.Q)Q[k].push(...EK.Q[k]);
+let DB,ready=false,SQLJS,view='ders',cur=null,qs=null,ck='html',menu=false;
+const seed=`CREATE TABLE ogrenciler(id INTEGER PRIMARY KEY,ad TEXT,sehir TEXT,yas INTEGER,notu INTEGER);
+INSERT INTO ogrenciler(ad,sehir,yas,notu) VALUES("Ayşe","Ankara",20,85),("Mehmet","İzmir",22,55),("Zeynep","Ankara",21,92),("Can","Bursa",19,70),("Elif","İzmir",23,48),("Ali","Bursa",20,66);`;
+initSqlJs({locateFile:f=>f}).then(S=>{SQLJS=S;DB=new S.Database();DB.run(seed);ready=true}).catch(e=>console.log(e));
+function go(v){view=v;cur=null;qs=null;draw()}
+function tab(k){view='ders';ck=k;cur=[k,0];menu=false;qs=null;draw();scrollTo(0,0)}
+function draw(){$('#tabs').innerHTML=Object.keys(T).map(k=>`<button class="${view=='ders'&&ck==k?'on':''}" onclick="tab('${k}')">${T[k].n}</button>`).join('')+`<button class="${view=='test'?'on':''}" onclick="go('test')">✅ Test</button><button class="${view=='db'?'on':''}" onclick="go('db')">🗄️ Veritabanı</button>`;$('#m').innerHTML=({ders:dersV,test:testV,db:dbV})[view]()}
+function dersV(){
+ const t=T[ck],i=cur&&cur[0]==ck?cur[1]:0,l=t.L[i];cur=[ck,i];
+ return `<button class="alt mb" onclick="menu=!menu;draw()">☰ Konular</button><div class="wrap"><aside class="${menu?'open':''}"><h4>${t.n} Dersleri</h4>${t.L.map((x,j)=>`<a class="${j==i?'on':''}" onclick="open_('${ck}',${j})">${esc(x[0])}</a>`).join('')}<a onclick="view='test';startQ('${ck}')">✅ ${t.n} Testi</a></aside>
+ <div class="cnt"><div class="card"><h2>${t.n}: ${esc(l[0])}</h2><p>${esc(l[1])}</p>
+ <div class="ex"><h3>Örnek</h3><textarea id="code" spellcheck="false">${esc(l[2])}</textarea>
+ ${t.run!='none'?'<button onclick="runCode()">Kendin dene »</button>':'<button onclick="showJ()">Beklenen çıktı »</button>'}
+ <div id="out"></div></div></div>
+ <div class="row">${i>0?`<button class="alt" onclick="open_('${ck}',${i-1})">« Önceki</button>`:''}${i<t.L.length-1?`<button onclick="open_('${ck}',${i+1})">Sonraki »</button>`:`<button onclick="view='test';startQ('${ck}')">Teste geç »</button>`}</div></div></div>`}
+function showJ(){$('#out').innerHTML='<pre>'+esc(T[cur[0]].L[cur[1]][3])+'</pre>'}
+function open_(k,i){cur=[k,i];ck=k;view='ders';menu=false;draw();scrollTo(0,0)}
+function tbl(r){return `<div class="tw"><table><tr>${r.columns.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${r.values.map(v=>`<tr>${v.map(x=>`<td>${x===null?'NULL':esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>`}
+function sqlRun(q){if(!ready)return '<p class="err">Veritabanı yükleniyor, tekrar deneyin.</p>';try{const r=DB.exec(q);return r.length?r.map(tbl).join(''):'<p class="ok">Sorgu çalıştı.</p>'}catch(e){return `<p class="err">${esc(e.message)}</p>`}}
+function runCode(){const c=$('#code').value,k=T[cur[0]].run,o=$('#out');
+ if(k=='html')o.innerHTML='<iframe sandbox srcdoc="'+esc(c)+'"></iframe>';
+ else if(k=='sql')o.innerHTML=sqlRun(c);
+ else{let out=[];const lg=(...a)=>out.push(a.join(' '));try{new Function('console',c)({log:lg})}catch(e){out.push('Hata: '+e.message)}o.innerHTML='<pre>'+esc(out.join('\n')||'(çıktı yok)')+'</pre>'}}
+function testV(){
+ if(!qs)return '<div class="card"><h3>Konu seçin</h3>'+Object.keys(Q).map(k=>`<button onclick="startQ('${k}')">${T[k].n}</button>`).join('')+'</div>';
+ if(qs.i>=qs.q.length)return `<div class="card"><h2>Sonuç: ${qs.s} / ${qs.q.length}</h2><button onclick="startQ('${qs.k}')">Tekrar</button><button class="alt" onclick="go('test')">Konular</button></div>`;
+ const q=qs.q[qs.i];return `<div class="card"><p class="mu">${T[qs.k].n} · Soru ${qs.i+1}/${qs.q.length}</p><h3>${esc(q[0])}</h3>${q[1].map((o,j)=>`<button class="alt opt" onclick="ans(${j},this)">${esc(o)}</button>`).join('')}</div>`}
+function startQ(k){qs={k,q:Q[k],i:0,s:0,lock:false};draw()}
+function ans(j,b){if(qs.lock)return;qs.lock=true;const c=qs.q[qs.i][2];if(j==c)qs.s++;b.classList.add(j==c?'good':'bad');if(j!=c)document.querySelectorAll('.opt')[c].classList.add('good');setTimeout(()=>{qs.i++;qs.lock=false;draw()},900)}
+function dbV(){return `<div class="card"><h3>Otomatik veritabanı oluştur</h3><p class="mu">Alan sayılarını girin; içinde örnek veriler olan tablo hazırlanır.</p>
+<div class="row"><label>Tablo adı<input id="tn" value="urunler"></label><label>Sayısal alan adedi<input id="nn" type="number" min="0" max="10" value="2"></label><label>Metinsel alan adedi<input id="nt" type="number" min="0" max="10" value="2"></label><label>Satır adedi<input id="nr" type="number" min="1" max="200" value="10"></label></div>
+<button onclick="gen()">⚙ Oluştur</button><div id="gout"></div></div>
+<div class="card"><h3>SQL sorgusu</h3><textarea id="q" spellcheck="false">SELECT name FROM sqlite_master WHERE type='table';</textarea><button onclick="$('#qo').innerHTML=sqlRun($('#q').value)">▶ Çalıştır</button><div id="qo"></div></div>`}
+function dbInit(){}
+const P=['Ayşe','Mehmet','Zeynep','Can','Elif','Ali','Deniz','Ece','Burak','Selin'],C=['Ankara','İzmir','Bursa','Konya','Adana','Antalya'],W=['Kalem','Defter','Masa','Lamba','Kitap','Çanta'];
+function gen(){
+ const n=$('#tn').value.trim(),nn=+$('#nn').value,nt=+$('#nt').value,nr=+$('#nr').value,o=$('#gout');
+ if(!ready){o.innerHTML='<p class="err">Veritabanı yükleniyor, tekrar deneyin.</p>';return}
+ if(!/^[A-Za-z_][A-Za-z0-9_]*$/.test(n)){o.innerHTML='<p class="err">Tablo adı harf/rakam/_ içermeli (boşluk ve Türkçe harf olmadan).</p>';return}
+ if(!(nn>=0&&nn<=10&&nt>=0&&nt<=10&&nn+nt>=1&&nr>=1&&nr<=200)){o.innerHTML='<p class="err">Alan adetleri 0-10 (toplam en az 1), satır 1-200 olmalı.</p>';return}
+ const cols=['id INTEGER PRIMARY KEY'];for(let i=1;i<=nn;i++)cols.push(`sayi${i} INTEGER`);for(let i=1;i<=nt;i++)cols.push(`metin${i} TEXT`);
+ const names=['id'];for(let i=1;i<=nn;i++)names.push('sayi'+i);for(let i=1;i<=nt;i++)names.push('metin'+i);
+ const rnd=a=>a[Math.floor(Math.random()*a.length)],pools=[P,C,W];let ins=[];
+ try{DB.run(`DROP TABLE IF EXISTS ${n}`);const cr=`CREATE TABLE ${n} (${cols.join(', ')});`;DB.run(cr);
+  for(let r=1;r<=nr;r++){const v=[r];for(let i=1;i<=nn;i++)v.push(Math.floor(Math.random()*1000)+1);for(let i=1;i<=nt;i++)v.push("'"+rnd(pools[(i-1)%3])+"'");const s=`INSERT INTO ${n} VALUES (${v.join(', ')});`;DB.run(s);if(r<=5)ins.push(s)}
+  o.innerHTML=`<p class="ok">✔ ${n} tablosu: ${nr} satır, ${nn} sayısal + ${nt} metinsel alan.</p><pre>${esc(cr+'\n'+ins.join('\n')+(nr>5?'\n-- ...':''))}</pre>`+sqlRun(`SELECT * FROM ${n} LIMIT 10`);
+  $('#q').value=`SELECT * FROM ${n};`}catch(e){o.innerHTML=`<p class="err">${esc(e.message)}</p>`}}
+draw();
+</script></body></html>
