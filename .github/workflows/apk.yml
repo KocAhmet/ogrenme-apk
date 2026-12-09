@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: ls -la && ls -la www
+      - run: mkdir -p www && mv index.html icerik.js sql-wasm.js sql-wasm.wasm www/ && ls -la www
       - uses: actions/setup-node@v4
         with: {node-version: 20}
       - uses: actions/setup-java@v4
